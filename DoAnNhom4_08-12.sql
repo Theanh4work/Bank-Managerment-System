@@ -1113,7 +1113,7 @@ WHERE ID='ID01';
 SELECT * FROM TAB;
 
 DELETE TAB;
-
+GRANT SELECT, UPDATE ON DOANNHOM4.USERDETAILS TO JOHN, JOE;
 DROP TABLE TAB;
 -- Thủ tục xem, Kiểm tra giám sát hoạt động của user
 create or replace procedure pro_select_audit_trail_user
@@ -1192,11 +1192,13 @@ END;
 
 --test lần lượt những usser được gán policy; 
 SELECT*FROM DOANNHOM4.USERDETAILS;
+--role JOE
 -- sửa dữ liệu của bản thân từ user thuộc role customers;
 UPDATE DOANNHOM4.USERDETAILS
-SET ADDRESS='140 Le Trong Tan'
+SET ADDRESS='140 Le Trong Tan quan tan phu'
 WHERE USERID=1;
 COMMIT;
+create user test_VPD identified by test_VPD 
 ---=========================================================
 
 CREATE OR REPLACE FUNCTION func_USERDETAILS_ID (

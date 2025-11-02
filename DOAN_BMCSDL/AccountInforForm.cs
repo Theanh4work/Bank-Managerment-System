@@ -121,10 +121,10 @@ namespace DOAN_BMCSDL
                         cmd.Parameters.Add("p_username", OracleDbType.NVarchar2).Value = LoginForm.username;
 
                         cmd.ExecuteNonQuery();
-                        Database.conn.Close();
+                       /* Database.conn.Close();
                         this.Close();
                         LoginForm loginForm = new LoginForm();
-                        loginForm.ShowDialog();
+                        loginForm.ShowDialog();*/
                     }
 
                    
